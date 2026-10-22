@@ -695,9 +695,9 @@ $('exportBtn').addEventListener('click', exportPNG);
 
 // developer-menu: 5× snel op de titel klikken
 { let n = 0, t; $('logo').addEventListener('click', () => { clearTimeout(t); t = setTimeout(() => (n = 0), 1500); if (++n === 5) { n = 0; $('devMenu').hidden = !$('devMenu').hidden; } }); }
-// naar 65_mock-up-maker: huidig beeld als PNG
+// naar 65b_mock-up-studio: huidig beeld als PNG
 $('mmBtn').addEventListener('click', () => {
-    if (!window.MMSend) { showToast('Mock-up maker niet gevonden (map 65_mock-up-maker).'); return; }
+    if (!window.MMSend) { showToast('Mock-up maker niet gevonden (map 65b_mock-up-studio).'); return; }
     MMSend.open();
     composer.render();
     renderer.domElement.toBlob(async blob => {
