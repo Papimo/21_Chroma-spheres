@@ -695,16 +695,18 @@ $('exportBtn').addEventListener('click', exportPNG);
 
 // developer-menu: 5× snel op de titel klikken
 { let n = 0, t; $('logo').addEventListener('click', () => { clearTimeout(t); t = setTimeout(() => (n = 0), 1500); if (++n === 5) { n = 0; $('devMenu').hidden = !$('devMenu').hidden; } }); }
-// naar 65b_mock-up-studio: huidig beeld als PNG
-$('mmBtn').addEventListener('click', () => {
-    if (!window.MMSend) { showToast('Mock-up maker niet gevonden (map 65b_mock-up-studio).'); return; }
-    MMSend.open();
+// naar 65b_mock-up-studio of 105_asset-hub (MMSend en AHub: zelfde open/send): huidig beeld als PNG
+const sendTo = (api, name, folder) => () => {
+    if (!api) { showToast(`${name} niet gevonden (map ${folder}).`); return; }
+    api.open();
     composer.render();
     renderer.domElement.toBlob(async blob => {
-        try { await MMSend.send(blob, 'chroma', '21 Chroma-spheres'); showToast('Verstuurd naar de mock-up maker.'); }
+        try { await api.send(blob, 'chroma', '21 Chroma-spheres'); showToast(`Verstuurd naar de ${name}.`); }
         catch (e) { showToast('Versturen mislukt: ' + e.message); }
     }, 'image/png');
-});
+};
+$('mmBtn').addEventListener('click', sendTo(window.MMSend, 'mock-up maker', '65b_mock-up-studio'));
+$('ahBtn').addEventListener('click', sendTo(window.AHub, 'asset-hub', '105_asset-hub'));
 
 // --- VIDEO OPNEMEN ---
 let recorder = null; let recChunks = []; let recStart = 0; let recTimer = null;
